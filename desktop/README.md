@@ -7,19 +7,28 @@ passwords or read browser cookies without an explicit session choice.
 
 ## Source development
 
-This `desktop` directory lives beside a clean checkout of yt-dlp
-`2026.10.26`. Install the Windows MSVC Rust toolchain, Node.js, and WebView2.
-Run `npm ci` then `npm run tauri dev` here. For a local engine, set
+Clone the repository with its history and tags. The Windows payload build uses
+the bundled yt-dlp source and checks it against the `2026.10.26` tag.
+
+    git clone https://github.com/MIR4ZZZ/yt-dlp-desktop.git
+    cd yt-dlp-desktop/desktop
+    npm ci
+    npm run tauri dev
+
+Use the Node.js version in `.node-version` and the Rust toolchain in
+`rust-toolchain.toml`. Install the Windows MSVC build tools and WebView2.
+For a local engine, set
 `YTDLP_DESKTOP_ENGINE` to an absolute `yt-dlp.exe` path and
 `YTDLP_DESKTOP_TOOLS` to a folder containing FFmpeg and FFprobe.
 
 ## Preview build
 
 From the repository root, run `powershell -ExecutionPolicy Bypass -File
-desktop\build_payload.ps1`. It verifies pinned Deno, shared FFmpeg, and
-WebView2 downloads already in `build`, rebuilds yt-dlp from this source, builds
-the Tauri executable, and produces a versioned payload ZIP and SHA-256
-manifest under `dist\tauri-preview`. The payload is roughly 145 MB.
+desktop\build_payload.ps1`. The script requires Python 3.11 or newer.
+It downloads and verifies the pinned Deno, shared FFmpeg, and WebView2
+dependencies in `build`, rebuilds yt-dlp and the Tauri executable from source,
+and writes a payload ZIP and a SHA-256 manifest under `dist\tauri-preview`.
+The payload is roughly 145 MB.
 
 The online setup is built only after that exact ZIP is uploaded to a public
 GitHub Release. Run `desktop\build_online_installer.ps1 -PayloadUrl <anonymous
